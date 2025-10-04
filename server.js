@@ -74,6 +74,19 @@ app.post("/admin/passage", (req, res) => {
   );
 });
 
+// delete a passage by date
+app.delete("/admin/passage/:day", (req, res) => {
+  const day = req.params.day;
+  if (!day) return res.status(400).json({ ok: false, error: "missing day" });
+  db.run("DELETE FROM passages WHERE day = ?", [day], function (err) {
+    if (err) return res.status(500).json({ ok: false, error: "db" });
+    if (this.changes === 0)
+      return res.status(404).json({ ok: false, error: "not found" });
+    res.json({ ok: true, deleted: day });
+  });
+});
+
+
 app.get("/", (req, res) => {
   res.send("Backend is live");
 });
