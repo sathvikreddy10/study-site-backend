@@ -1,0 +1,7 @@
+for updating 
+
+cd C:\Users\sathv\Desktop\Varshini\study-site-backend
+git add .
+git commit -m "data: add 2025-10-06 passage (cooking smthg)"
+git push
+
